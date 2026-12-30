@@ -1,6 +1,6 @@
 # APC Back-UPS RS 1500 (BR1500I) stuck on battery when AC returns
 
-> **Status: not yet tested.** C40 is the suspected cause, based on the symptoms and on reports from other owners. It has not been replaced yet, so this is not a confirmed fix.
+> **Status: fixed.** Replacing four 22 µF capacitors, **C40, C41, C3 and C19**, solved the fault. They were replaced together, so it is not known which one had failed.
 
 > [!CAUTION]
 > This board carries mains voltage and has capacitors rated up to 450 V. They can hold a lethal charge after the UPS is unplugged. Do not attempt this without experience with mains equipment.
@@ -15,34 +15,36 @@
 | AC then unplugged | Switches to battery correctly |
 | AC plugged back in | **Stays on battery** |
 
-The UPS can run on AC and can switch to battery. What fails is the switch from battery back to AC.
+The UPS can run on AC and can switch to battery. What failed was the switch from battery back to AC.
 
-## Suspected cause
+## Fix
 
-Other owners of the RS 1500 traced similar faults to **C40 and C41** (22 µF), reportedly part of the AC detection circuit.
+Replace these four capacitors with **22 µF, 25 V or higher, 105 °C, low ESR** electrolytics:
 
-On this board, C41 had already been replaced with a through-hole capacitor, but C40 still looks original. The added C41 is soldered to D21 instead of one of its own pads, so that connection needs checking too.
+| Position | Original part |
+|---|---|
+| C40 | 22 µF 16 V, SMD |
+| C41 | Already replaced on this board with a 22 µF 16 V through-hole part |
+| C3 | 22 µF 16 V, SMD |
+| C19 | 22 µF 16 V, SMD |
+
+C40 and C41 are the most likely cause. Other RS 1500 owners traced similar faults to them, and they are reportedly part of the AC detection circuit.
 
 ## Where the parts are
 
 ![Main board with capacitors circled in red and relays in blue](photos/board-annotated.jpg)
 
-Labels show the ratings of the fitted parts. The full list, with ratings to buy and close-ups, is in the [parts list (PDF)](APC_RS1500_parts_list.pdf).
+The photos were taken before the repair, and the labels show the ratings of the parts fitted then. The full list, with ratings to buy and close-ups, is in the [parts list (PDF)](APC_RS1500_parts_list.pdf).
 
-## Repair plan
+## How to do it
 
-Before each step, unplug AC, disconnect the battery and check that every large capacitor is below 5 V DC. Close the case before each test, and use a small lamp as the load.
+1. Unplug AC, disconnect the battery and check that every large capacitor is below 5 V DC.
+2. Note the polarity of each old capacitor. The dark mark or stripe is negative.
+3. Remove the old capacitors. Heat the pads alternately and do not pull, because the pads lift easily.
+4. Fit the new ones with the same polarity. If you use through-hole parts, keep the legs short, insulate them and secure the body.
+5. Close the case and test with a small lamp as the load: unplug AC, wait, then plug it back in. The UPS should return to AC.
 
-1. Check the C41 repair for continuity: positive leg to its original left pad, negative leg to its right pad.
-2. Replace **C40** (22 µF, 25 V or higher, 105 °C, low ESR). Match the polarity of the old part. Test.
-3. If the fault remains, replace **C3** and **C19**. Test.
-4. Then replace **C94** and the **22 µF 400 V** capacitor near coil L2. Test.
-5. Replace the other small electrolytics as maintenance.
-
-## Results
-
-- [ ] C41 connections checked
-- [ ] C40 replaced and tested
+The other capacitors and the relays in the parts list are optional maintenance. They were not needed for this fix.
 
 ## Sources
 
