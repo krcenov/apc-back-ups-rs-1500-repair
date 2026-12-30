@@ -28,13 +28,21 @@ Replace these four capacitors with **22 µF, 25 V or higher, 105 °C, low ESR** 
 | C3 | 22 µF 16 V, SMD |
 | C19 | 22 µF 16 V, SMD |
 
+This repair used Panasonic FC 22 µF 50 V through-hole capacitors.
+
 C40 and C41 are the most likely cause. Other RS 1500 owners traced similar faults to them, and they are reportedly part of the AC detection circuit.
+
+## After the repair
+
+![The four new capacitors, C40, C41, C3 and C19, circled on the board](photos/after-repair.jpg)
+
+In this photo the legs are bare and the bodies are loose. Insulate the legs and secure the bodies before closing the case.
 
 ## Where the parts are
 
 ![Main board with capacitors circled in red and relays in blue](photos/board-annotated.jpg)
 
-The photos were taken before the repair, and the labels show the ratings of the parts fitted then. The full list, with ratings to buy and close-ups, is in the [parts list (PDF)](APC_RS1500_parts_list.pdf).
+This photo was taken before the repair, and the labels show the ratings of the parts fitted then. The full list, with ratings to buy and close-ups, is in the [parts list (PDF)](APC_RS1500_parts_list.pdf).
 
 ## How to do it
 
